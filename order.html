@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Éclat Nocturne</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff7b00 0%, #4d4d4e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: white;
+        }
+        h1{
+            text-align: center;
+        }
+        .maincontainer{
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 50%;
+            margin-left: 25%;
+            margin-right: 25%;
+            margin-bottom: 5%;
+            margin-top: 5%;
+            padding: 20px;
+        }
+        .navbar-custom{
+        background-color: #25b8a2;
+        background-color: rgba(0, 0, 0, 0.4);
+       }
+       .navbar-custom, .navbar-brand,
+       .navbar-custom, .nav-link{
+        color: white;
+       }
+       .navbar-custom, .navbar-link:hover{
+        color: darkgray;
+       }
+       .OS{
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 15px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        overflow: hidden;
+        width: 50%;
+        margin-left: 25%;
+        margin-right: 25%;
+        margin-bottom: 5%;
+        margin-top: 5%;
+        padding: 20px;
+       }
+       .OO{
+        border: 1px solid black;
+        width: 635px;
+        height: 205px;
+        background-color: white;
+        margin-bottom: 10px;
+        color: black;
+        border-radius: 10px;
+       }
+       .Back{
+        text-align: center;
+        border-radius: 5px;
+        background-color: #4d4d4e;
+        color: white;
+        height: 35px;
+        width: 125px;
+        margin-bottom: 15px;
+       }
+       img{
+        height: 50px;
+        margin-right: -3px;
+        width: 60px;
+        margin-top: 5px;
+       }
+       .create{
+        border-radius: 5px;
+        background-color: #4d4d4e;
+        color: white;
+        height: 35px;
+        width: 225px;
+       }
+       .details{
+        width: 635px;
+        height: 40px;
+        border-radius: 10px;
+        margin: 5px;
+       }
+    </style>
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Éclat Nocturne</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">HOME</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="order.html">ORDER NOW</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="Contact.html">CONTACT US</a>  
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav><br>
+
+    <div class="maincontainer">
+    <h1>Food Ordering System</h1>
+
+    <div>
+    <h3>Menu:</h3>
+    <img src="lasagna.jpg"><input type="checkbox" id="item1" value=280>&nbspLasagna</input></img><br>
+    <img src="Pesto.jpg"><input type="checkbox" id="item2" value=260>&nbspPesto Pasta<br></img>
+    <img src="Spag.jpg"><input type="checkbox" id="item3" value=250>&nbspSpaghetti<br></img>
+    <img src="Mac.jpg"><input type="checkbox" id="item4" value=230>&nbspBaked Mac<br></img>
+    <img src="Ceasar.jpg"><input type="checkbox" id="item5" value=300>&nbspCeasar Salad<br></img>
+    <img src="Chef.jpg"><input type="checkbox" id="item6" value=260>&nbspChefs Salad<br></img>
+    <img src="Wald.jpg"><input type="checkbox" id="item7" value=280>&nbspWaldorf Salad<br></img>
+    <img src="Italy.jpg"><input type="checkbox" id="item8" value=320>&nbspItalian Caprese Salad<br></img>
+    </div><br>
+    
+    <div>
+    <h3>Customer Details:</h3>
+    <input type="text" id="customer" placeholder="Customer Name" class="details"><br>
+    <input type="text" id="address" placeholder="Address" class="details"><br>
+    <input type="text" id="contact_number" placeholder="Contact Number" class="details"><br>
+    </div>
+    <div class="text-center">
+    <button type="submit" py-click="create_order" onclick="order()" class="create">Create Order</button><br><br>
+    </div>
+    </div>
+
+    <div class="OS">
+    <div><h3>Order Summary:</h3></div>
+    <div class="OO">
+    <div id="order_output1"></div>
+    <div id="order_output2"></div>
+    <div id="order_output3"></div>
+    <div id="show"></div>
+    </div>
+    </div>
+
+    <div class="text-center">
+        <button class="Back" href="index.html">Back to Home</button>
+    </div>
+
+    <script type="py" src="order.py"></script>
+    </div>
+</body>
+</html>
